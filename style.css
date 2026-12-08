@@ -1,0 +1,240 @@
+:root {
+  color-scheme: dark;
+  --bg: #000;
+  --ink: rgba(255, 120, 158, 0.62);
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 13px/1.45 "DejaVu Sans Mono", Consolas, "Courier New", monospace;
+  overflow: hidden;
+  overscroll-behavior: none;
+  display: grid;
+  place-items: center;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#wrap {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding:
+    max(0px, env(safe-area-inset-top))
+    max(0px, env(safe-area-inset-right))
+    max(0px, env(safe-area-inset-bottom))
+    max(0px, env(safe-area-inset-left));
+}
+
+#stage {
+  display: block;
+  width: min(100%, calc(100vh * 720 / 704));
+  width: min(100%, calc(100dvh * 720 / 704));
+  height: auto;
+  aspect-ratio: 720 / 704;
+  background: #000;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+#hint {
+  position: fixed;
+  left: 50%;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 88vw;
+  padding: 0 8px;
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-align: center;
+  color: rgba(255, 122, 160, 0.5);
+  pointer-events: none;
+  transition: opacity 900ms ease 0ms;
+}
+
+#hint.faded { opacity: 0; transition-delay: 0ms; }
+
+@media (max-width: 480px) {
+  #hint { font-size: 10px; letter-spacing: 0.08em; }
+}
+
+#fallback {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 2rem;
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------- vinyl */
+.vinyl {
+  position: fixed;
+  right: max(14px, 2.2vmin);
+  bottom: max(14px, 2.2vmin);
+  width: clamp(58px, 11vmin, 118px);
+  height: clamp(58px, 11vmin, 118px);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  z-index: 3;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.7));
+  transition: transform 220ms ease, filter 400ms ease;
+}
+.vinyl:hover { transform: scale(1.04); }
+.vinyl:active { transform: scale(0.98); }
+.vinyl:focus-visible { outline: 2px solid rgba(255, 110, 150, 0.7); outline-offset: 4px; }
+
+.vinyl-plate {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #1c0912 0 30%, #100609 31% 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 160, 190, 0.22),
+    0 0 0 1px rgba(255, 150, 185, 0.1),
+    inset 0 0 24px rgba(0, 0, 0, 0.95);
+  animation: vinyl-spin 1.8s linear infinite;
+  animation-play-state: paused;
+  will-change: transform;
+}
+.vinyl.spinning .vinyl-plate { animation-play-state: running; }
+
+.vinyl-grooves {
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 255, 0.055) 0 1px,
+    rgba(255, 255, 255, 0) 1px 3px
+  );
+  opacity: 0.9;
+}
+
+.vinyl-label {
+  position: absolute;
+  inset: 30%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 36% 28%, #ff7b9c 0%, #e01b57 42%, #7c0c2e 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 225, 235, 0.4),
+    0 0 10px rgba(255, 60, 120, 0.35);
+}
+.vinyl-heart {
+  font: 700 clamp(10px, 2vmin, 17px) / 1 "Segoe UI Symbol", "DejaVu Sans", sans-serif;
+  color: #fff4f8;
+  opacity: 0.95;
+  transform: translateY(-4%);
+  text-shadow: 0 0 7px rgba(255, 205, 220, 0.75);
+}
+
+.vinyl-hole {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5%;
+  height: 5%;
+  margin: -2.5% 0 0 -2.5%;
+  border-radius: 50%;
+  background: #0a0206;
+  box-shadow: inset 0 0 2px rgba(255, 255, 255, 0.25);
+}
+
+.vinyl-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 205deg,
+    rgba(255, 255, 255, 0.13) 0deg,
+    rgba(255, 255, 255, 0) 32deg,
+    rgba(255, 255, 255, 0) 160deg,
+    rgba(255, 255, 255, 0.10) 190deg,
+    rgba(255, 255, 255, 0) 225deg,
+    rgba(255, 255, 255, 0) 360deg
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.vinyl-arm {
+  position: absolute;
+  top: 4%;
+  right: 8%;
+  width: 52%;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgba(210, 210, 220, 0.9), rgba(90, 90, 100, 0.65));
+  transform-origin: 100% 50%;
+  transform: rotate(30deg);
+  opacity: 0.6;
+  pointer-events: none;
+  transition: transform 500ms ease;
+}
+.vinyl-arm::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin-top: -4.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e8e8ee, #5a5a66);
+}
+.vinyl.on .vinyl-arm { transform: rotate(24deg); opacity: 0.85; }
+
+.vinyl.on .vinyl-plate {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 160, 190, 0.32),
+    inset 0 0 24px rgba(0, 0, 0, 0.95),
+    0 0 22px rgba(255, 60, 120, 0.28);
+}
+
+.vinyl-note {
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 38%;
+  height: 38%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font: 400 clamp(10px, 1.8vmin, 15px) / 1 "Segoe UI Symbol", "DejaVu Sans", sans-serif;
+  color: #ffd8e4;
+  background: rgba(255, 40, 100, 0.26);
+  box-shadow: 0 0 0 1px rgba(255, 120, 160, 0.45), 0 0 12px rgba(255, 40, 100, 0.35);
+  animation: vinyl-pulse 2.2s ease-in-out infinite;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+}
+.vinyl.on .vinyl-note,
+.vinyl.armed .vinyl-note { opacity: 0; animation: none; }
+
+@keyframes vinyl-spin { to { transform: rotate(1turn); } }
+
+@keyframes vinyl-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vinyl-plate { animation: none; }
+  .vinyl-note { animation: none; }
+}

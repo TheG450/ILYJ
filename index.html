@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>I Love You - Jennice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="wrap">
+    <canvas id="stage" width="720" height="704" role="img" aria-label="Animated ascii heart spelling I love you"></canvas>
+  </main>
+
+  <button id="vinyl" class="vinyl spinning" type="button" aria-pressed="false" aria-label="Turn sound on" title="Sound">
+    <span class="vinyl-plate">
+      <span class="vinyl-grooves"></span>
+      <span class="vinyl-label"><span class="vinyl-heart">&#9829;</span></span>
+      <span class="vinyl-hole"></span>
+    </span>
+    <span class="vinyl-sheen"></span>
+    <span class="vinyl-arm"></span>
+    <span class="vinyl-note">&#9834;</span>
+  </button>
+
+  <div id="hint">building the heart&hellip;</div>
+  <noscript><p id="fallback">This page needs JavaScript and WebGL2.</p></noscript>
+  <script src="heart.js"></script>
+</body>
+</html>
